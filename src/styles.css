@@ -3,4 +3,10 @@
 @import 'tailwindcss';
 @plugin "daisyui" {
   themes: cupcake --default;
+  --font-sans: 'Anuphan', sans-serif;
+}
+
+html,
+body {
+  font-family: 'Anuphan', sans-serif;
 }
