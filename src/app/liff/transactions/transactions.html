@@ -26,7 +26,10 @@
 
           <tbody>
             @for (item of transactions(); track item.id) {
-              <tr>
+              <tr
+                [routerLink]="['/liff', accountId, 'transactions', item.id, 'edit']"
+                class="cursor-pointer transition-colors hover:bg-base-200"
+              >
                 <td class="text-gray-600">
                   {{ item.transactionDate | date: 'd MMM yyyy' : '' : 'th' }}
                 </td>
@@ -82,7 +85,10 @@
             <!-- Transaction Cards -->
             <div class="space-y-2 mt-3">
               @for (item of group.items; track item.id) {
-                <div class="card border border-base-300 bg-base-100">
+                <div
+                  [routerLink]="['/liff', accountId, 'transactions', item.id, 'edit']"
+                  class="card border border-base-300 bg-base-100"
+                >
                   <div class="card-body p-4 flex-row items-center justify-between gap-2">
                     <!-- Details -->
                     <div class="min-w-0 flex-1">

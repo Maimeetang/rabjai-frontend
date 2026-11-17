@@ -6,6 +6,7 @@ import { LiffLayout } from './liff/layout/liff-layout';
 import { Summaries } from './liff/summaries/summaries';
 import { Placeholder } from './components/placeholder/placeholder';
 import { Transactions } from './liff/transactions/transactions';
+import { EditTransaction } from './liff/transactions/edit/edit-transaction';
 
 export const routes: Routes = [
   {
@@ -29,6 +30,10 @@ export const routes: Routes = [
       {
         path: 'transactions',
         component: Transactions,
+      },
+      {
+        path: 'transactions/:transactionId/edit',
+        component: EditTransaction,
       },
       {
         path: 'categories',

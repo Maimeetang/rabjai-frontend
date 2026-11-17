@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { TransactionService } from './transactions.service';
 import { Transaction } from './transactions.model';
@@ -8,7 +8,7 @@ import { DatePipe, DecimalPipe, NgClass, formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-transactions',
-  imports: [DatePipe, DecimalPipe, DateFilter, NgClass],
+  imports: [DatePipe, DecimalPipe, DateFilter, NgClass, RouterLink],
   templateUrl: './transactions.html',
   host: {
     class: 'block h-full min-h-0',
