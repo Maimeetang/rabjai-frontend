@@ -19,9 +19,9 @@ export class Liff implements OnInit {
   private route = inject(ActivatedRoute);
 
   async ngOnInit() {
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-
     try {
+      await this.liffService.initialize();
+
       const isAuthenticated = await this.authService.checkAuth();
 
       let accountId: number;
@@ -30,8 +30,6 @@ export class Liff implements OnInit {
         const account = await firstValueFrom(this.accountService.getPersonalAccount());
         accountId = account.id;
       } else {
-        await this.liffService.initialize();
-
         if (!this.liffService.isLoggedIn()) {
           this.liffService.login();
           return;
@@ -48,9 +46,11 @@ export class Liff implements OnInit {
         accountId = account.id;
       }
 
-      const redirectUrl = returnUrl?.startsWith('/liff/')
+      const returnUrl = this.router.parseUrl(window.location.pathname + window.location.search);
+
+      const redirectUrl = returnUrl.root.children['primary']?.segments.length
         ? returnUrl
-        : `/liff/${accountId}/summaries`;
+        : this.router.parseUrl(`/liff/${accountId}/summaries`);
 
       await this.router.navigateByUrl(redirectUrl);
     } catch (error) {
